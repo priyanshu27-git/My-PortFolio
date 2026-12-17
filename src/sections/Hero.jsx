@@ -1,24 +1,28 @@
 import { Button } from "../components/Button";
-import {
-  ArrowRight,
-  ChevronDown,
-  Download,
-} from "lucide-react";
-
-
+import { ArrowRight, Download } from "lucide-react";
 import { AnimatedBorderButton } from "../components/AnimatedBorderButton";
 
 const skills = [
   "React",
-  "Express.js",
   "Node.js",
+  "Express.js",
   "MongoDB",
-  "Vercel",
   "Tailwind CSS",
+  "Supabase",
+  "Vitest",
   "Git",
   "GitHub Actions",
   "JWT",
+  "Leaflet",
 ];
+
+// Deterministic particle positions avoid impure random recalculation on re-renders.
+const heroDots = Array.from({ length: 30 }, (_, i) => ({
+  left: `${(i * 37 + 13) % 100}%`,
+  top: `${(i * 53 + 7) % 100}%`,
+  duration: `${16 + (i % 7) * 3}s`,
+  delay: `${(i % 5) * 0.9}s`,
+}));
 
 export const Hero = () => {
   return (
@@ -27,64 +31,64 @@ export const Hero = () => {
       <div className="absolute inset-0">
         <img
           src="/hero-bg.jpg"
-          alt="Hero image"
+          alt="Hero background"
           className="w-full h-full object-cover opacity-40"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-background/20 via-background/80 to-background" />
       </div>
 
-      {/* Green Dots */}
+      {/* Ambient Dots */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {[...Array(30)].map((_, i) => (
+        {heroDots.map((dot, i) => (
           <div
             key={i}
             className="absolute w-1.5 h-1.5 rounded-full opacity-60"
             style={{
               backgroundColor: "#20B2A6",
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              animation: `slow-drift ${
-                15 + Math.random() * 20
-              }s ease-in-out infinite`,
-              animationDelay: `${Math.random() * 5}s`,
+              left: dot.left,
+              top: dot.top,
+              animation: `slow-drift ${dot.duration} ease-in-out infinite`,
+              animationDelay: dot.delay,
             }}
           />
         ))}
       </div>
 
       {/* Content */}
-      <div className="container mx-auto px-6 pt-32 pb-20 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+      <div className="container mx-auto px-4 sm:px-6 pt-28 sm:pt-32 pb-16 sm:pb-20 relative z-10">
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-12 items-center">
           {/* Left Column - Text Content */}
-          <div className="space-y-8 ">
+          <div className="space-y-6 sm:space-y-8">
             <div className="animate-fade-in">
-              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-sm text-primary">
+              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-xs sm:text-sm text-primary">
                 <span className="w-2 h-2 bg-primary rounded-full animate-pulse" />
-                Software Engineer
+                Software Engineer • SDE-1 &amp; Full Stack
               </span>
             </div>
 
             {/* Headline */}
             <div className="space-y-4">
-              <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight animate-fade-in animation-delay-100">
-                Turning <span className="text-primary glow-text">Ideas</span>
+              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight animate-fade-in animation-delay-100">
+                Engineering{" "}
+                <span className="text-primary glow-text">Reliable</span>
                 <br />
-                into
+                Full-Stack
                 <br />
                 <span className="font-serif italic font-normal text-white">
-                  digital experiences.
+                  web systems.
                 </span>
               </h1>
-              <p className="text-lg text-muted-foreground max-w-lg animate-fade-in animation-delay-200">
-                Hi, I'm Priyanshu Sahu, a Software Engineer passionate about
-                building modern, scalable web applications. I turn ideas into
-                fast, intuitive, and engaging digital experiences using code and
-                creativity.
+              <p className="text-base sm:text-lg text-muted-foreground max-w-xl leading-relaxed animate-fade-in animation-delay-200">
+                Hi, I&apos;m Priyanshu Sahu—a Computer Science Engineering
+                undergraduate targeting Software Engineer (SDE-1) and Full Stack
+                Developer roles. I build React, Node.js, and MongoDB
+                applications with role-based access control, geospatial
+                indexing, and automated integration testing.
               </p>
             </div>
 
             {/* CTAs */}
-            <div className="flex flex-wrap gap-4  animate-fade-in animation-delay-300">
+            <div className="flex flex-wrap gap-4 animate-fade-in animation-delay-300">
               <Button
                 size="lg"
                 onClick={() => {
@@ -109,13 +113,11 @@ export const Hero = () => {
                 Download Resume
               </AnimatedBorderButton>
             </div>
-
-            
           </div>
+
           {/* Right Column - Profile Image */}
-          <div className="relatice animate-fade-in animation-delay-300">
-            {/* Profile Image */}
-            <div className="relative max-w-md mx-auto">
+          <div className="relative animate-fade-in animation-delay-300">
+            <div className="relative max-w-sm sm:max-w-md mx-auto">
               <div
                 className="absolute inset-0 
               rounded-3xl bg-gradient-to-br 
@@ -124,45 +126,43 @@ export const Hero = () => {
               />
               <div className="relative glass rounded-full p-2 glow-border">
                 <img
-                  src="../profile-photo.png"
+                  src="/profile-photo.webp"
                   alt="Priyanshu Sahu"
-                  className="w-full aspect-square object-cover rounded-full "
+                  className="w-full aspect-square object-cover rounded-full"
                 />
 
                 {/* Floating Badge */}
-                <div className="absolute -bottom-4 -right-4 glass rounded-xl px-4 py-3 animate-float">
-                  <div className="flex items-center gap-3">
-                    <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse" />
-                    <span className="text-sm font-medium">
-                      Available for work
+                <div className="absolute -bottom-3 right-2 sm:-bottom-4 sm:-right-4 glass rounded-xl px-4 py-2.5 sm:py-3 animate-float">
+                  <div className="flex items-center gap-2.5 sm:gap-3">
+                    <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 bg-green-500 rounded-full animate-pulse" />
+                    <span className="text-xs sm:text-sm font-medium whitespace-nowrap">
+                      Available for SDE-1 / Full Stack
                     </span>
                   </div>
                 </div>
-                {/* Stats Badge */}
-                <div className="absolute -top-4 -left-4 glass rounded-xl px-4 py-3 animate-float animation-delay-500"></div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Skills Section */}
-        <div className="mt-20 animate-fade-in animation-delay-600">
-          <p className="text-xl text-muted-foreground mb-6 text-center">
-            Technologies I work with
+        {/* Skills Marquee */}
+        <div className="mt-16 sm:mt-20 animate-fade-in animation-delay-600">
+          <p className="text-base sm:text-xl text-muted-foreground mb-5 sm:mb-6 text-center">
+            Core Technologies &amp; Stack
           </p>
           <div className="relative overflow-hidden">
             <div
-              className="absolute left-0 top-0 bottom-0 w-32
+              className="absolute left-0 top-0 bottom-0 w-12 sm:w-32
              bg-gradient-to-r from-background to-transparent z-10"
             />
             <div
-              className="absolute right-0 top-0 bottom-0 w-32
+              className="absolute right-0 top-0 bottom-0 w-12 sm:w-32
              bg-gradient-to-l from-background to-transparent z-10"
             />
             <div className="flex animate-marquee">
               {[...skills, ...skills].map((skill, idx) => (
-                <div key={idx} className="flex-shrink-0 px-8 py-4">
-                  <span className="text-xl font-semibold text-muted-foreground/50 hover:text-muted-foreground transition-colors">
+                <div key={idx} className="flex-shrink-0 px-6 sm:px-8 py-3 sm:py-4">
+                  <span className="text-lg sm:text-xl font-semibold text-muted-foreground/60 hover:text-muted-foreground transition-colors whitespace-nowrap">
                     {skill}
                   </span>
                 </div>
@@ -171,18 +171,6 @@ export const Hero = () => {
           </div>
         </div>
       </div>
-
-      <div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 
-      animate-fade-in animation-delay-800"
-      >
-        <a
-          href="#about"
-          className="flex flex-col items-center gap-2 text-muted-foreground hover:text-primary transition-colors group"
-        >
-        </a>
-      </div>
     </section>
   );
 };
-

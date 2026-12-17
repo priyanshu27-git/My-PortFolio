@@ -1,5 +1,4 @@
-import { Button } from "../components/Button";
-import { Menu , X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { FaLinkedin } from "react-icons/fa";
@@ -36,12 +35,12 @@ export const Navbar = () => {
         isScrolled ? "glass-strong py-3" : "bg-transparent py-5"
       }  z-50`}
     >
-      <nav className="container mx-auto px-6 flex items-center justify-between">
+      <nav className="container mx-auto px-4 sm:px-6 flex items-center justify-between gap-2">
         <a
           href="#"
-          className="text-xl font-bold tracking-tight hover:text-primary"
+          className="text-lg sm:text-xl font-bold tracking-tight hover:text-primary whitespace-nowrap"
         >
-          Priyanshu Sahu<span className="text-primary "></span>
+          Priyanshu Sahu
         </a>
 
         {/* Desktop Nav */}
@@ -60,18 +59,19 @@ export const Navbar = () => {
         </div>
 
        {/* Social Links */}
-            <div className="flex items-center gap-6 animate-fade-in animation-delay-400 ">
+            <div className="flex items-center gap-2 sm:gap-4 lg:gap-6 animate-fade-in animation-delay-400 ">
               {[
-                { icon: SiGithub, href: "https://github.com/priyanshu27-git" },
-                { icon: FaLinkedin, href: "https://www.linkedin.com/in/priyanshusahu/" },
-                { icon: SiGmail, href: "mailto:priyanshusahu2694@gmail.com" },
+                { icon: SiGithub, href: "https://github.com/priyanshu27-git", label: "GitHub" },
+                { icon: FaLinkedin, href: "https://www.linkedin.com/in/priyanshusahu/", label: "LinkedIn" },
+                { icon: SiGmail, href: "mailto:priyanshusahu2694@gmail.com", label: "Email" },
               ].map((social, idx) => (
                 <a
                   key={idx}
                   href={social.href}
+                  aria-label={social.label}
                   className="p-2 rounded-full  glass hover:bg-primary/10 hover:text-primary transition-all duration-300"
                 >
-                  {<social.icon className="w-6 h-6" />}
+                  {<social.icon className="w-5 h-5 sm:w-6 sm:h-6" />}
                 </a>
               ))}
             </div>
@@ -79,6 +79,8 @@ export const Navbar = () => {
         {/* Mobile Menu Button */}
         <button
           className="md:hidden p-2 text-foreground cursor-pointer"
+          aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={isMobileMenuOpen}
           onClick={() => setIsMobileMenuOpen((prev) => !prev)}
         >
           {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}

@@ -1,75 +1,17 @@
-import {
-  Code2,
-  Wrench,
-  BookOpen,
-  GitBranch,
-  Server,
-  Database,
-  Globe,
-} from "lucide-react";
-
-import { FaJava, FaPython, FaJs, FaReact, FaNodeJs } from "react-icons/fa";
-
-import {
-  SiGithub,
-  SiCplusplus,
-  SiExpress,
-  SiMongodb,
-  SiTailwindcss,
-  SiPostman,
-} from "react-icons/si";
-
-const skillCategories = [
-  {
-    title: "Languages",
-    icon: Code2,
-    skills: [
-      { name: "C" },
-      { name: "C++", icon: SiCplusplus },
-      { name: "Java", icon: FaJava },
-      { name: "Python", icon: FaPython },
-      { name: "JavaScript", icon: FaJs },
-    ],
-  },
-  {
-    title: "Developer Tools & Technologies",
-    icon: Wrench,
-    skills: [
-      { name: "Git", icon: GitBranch },
-      { name: "GitHub", icon: SiGithub },
-      { name: "Node.js", icon: FaNodeJs },
-      { name: "Express.js", icon: SiExpress },
-      { name: "React.js", icon: FaReact },
-      { name: "MongoDB", icon: SiMongodb },
-      { name: "RESTful APIs", icon: Globe },
-      { name: "Tailwind CSS", icon: SiTailwindcss },
-    ],
-  },
-  {
-    title: "Coursework",
-    icon: BookOpen,
-    skills: [
-      { name: "Data Structures & Algorithms" },
-      { name: "Computer Networks" },
-      { name: "Database Management Systems" },
-      { name: "Operating Systems" },
-      { name: "Object-Oriented Programming" },
-    ],
-  },
-];
+import { skillCategories } from "../data/skills";
 
 export const Skills = () => {
   return (
-    <section id="skills" className="relative py-24 px-6 overflow-hidden">
+    <section id="skills" className="relative py-20 lg:py-28 px-4 sm:px-6 overflow-hidden">
       <div className="max-w-7xl mx-auto">
         {/* Section Heading */}
-        <div className="text-center mb-16 animate-fade-in">
+        <div className="text-center mb-12 lg:mb-16 animate-fade-in">
           <p className="text-primary text-sm font-semibold uppercase tracking-[0.3em] mb-3">
             My Expertise
           </p>
 
-          <h2 className="text-4xl md:text-5xl font-bold text-foreground">
-            Skills & Technologies
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground">
+            Skills &amp; Technologies
           </h2>
 
           <p className="mt-4 text-muted-foreground max-w-2xl mx-auto">
@@ -79,7 +21,7 @@ export const Skills = () => {
         </div>
 
         {/* Skills Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {skillCategories.map((category, categoryIndex) => {
             const CategoryIcon = category.icon;
 
@@ -124,9 +66,7 @@ export const Skills = () => {
                 {/* Skills */}
                 <div
                   className={`relative flex ${
-                    category.title === "Coursework"
-                      ? "flex-col gap-2"
-                      : "flex-wrap gap-3"
+                    category.isList ? "flex-col gap-2" : "flex-wrap gap-3"
                   }`}
                 >
                   {category.skills.map((skill) => {
@@ -136,14 +76,12 @@ export const Skills = () => {
                       <div
                         key={skill.name}
                         className={`flex items-center gap-2 text-sm text-muted-foreground transition-all duration-300 ${
-                          category.title === "Coursework"
+                          category.isList
                             ? "py-1"
                             : "px-3 py-2 rounded-lg border border-border bg-background/50 hover:text-foreground hover:border-primary/40 hover:bg-primary/5"
                         }`}
                       >
-                        {category.title === "Coursework" && (
-                          <span aria-hidden="true">•</span>
-                        )}
+                        {category.isList && <span aria-hidden="true">•</span>}
                         {SkillIcon && <SkillIcon className="w-4 h-4" />}
 
                         <span>{skill.name}</span>
