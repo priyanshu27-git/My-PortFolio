@@ -79,10 +79,10 @@ export const Hero = () => {
                 </span>
               </h1>
               <p className="text-base sm:text-lg text-muted-foreground max-w-xl leading-relaxed animate-fade-in animation-delay-200">
-                Hi, I&apos;m Priyanshu Sahu—a Computer Science Engineering
-                undergraduate targeting Software Engineer (SDE-1) and Full Stack
-                Developer roles. I build React, Node.js, and MongoDB
-                applications with role-based access control, geospatial
+                Hi, I&apos;m Priyanshu Sahu, a Full Stack Engineer based in
+                Jabalpur, Madhya Pradesh, India, targeting Software Engineer
+                (SDE-1) roles. I built BhuSetu and HouseHunt using React,
+                Node.js, and MongoDB with role-based access control, geospatial
                 indexing, and automated integration testing.
               </p>
             </div>

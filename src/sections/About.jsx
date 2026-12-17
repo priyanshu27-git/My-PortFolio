@@ -58,16 +58,16 @@ export const About = () => {
 
             <div className="space-y-4 text-sm sm:text-base text-muted-foreground leading-relaxed animate-fade-in animation-delay-200">
               <p>
-                I&apos;m a B.Tech Computer Science Engineering student focused on
-                full-stack web engineering with JavaScript, React, Node.js,
-                Express.js, and MongoDB, backed by strong Data Structures and
-                Algorithms practice in C++ and Java.
+                I&apos;m Priyanshu Sahu, a Full Stack Engineer and B.Tech
+                Computer Science Engineering student at Baderia Global Institute
+                of Engineering and Management in Jabalpur, Madhya Pradesh,
+                India, and the builder of BhuSetu and HouseHunt.
               </p>
               <p>
-                My recent work spans geospatial land-acquisition workflows with
-                multi-role RBAC and residential rental platforms built for
-                Tier-2 Indian cities—emphasizing clean API design, automated
-                integration testing, and reliable cloud deployment.
+                Working across React, Node.js, Express.js, and MongoDB alongside
+                C++ and Java for Data Structures and Algorithms, I focus on
+                multi-role RBAC backends, geospatial GeoJSON workflows, Vitest
+                integration testing, and reliable cloud deployments.
               </p>
             </div>
 
