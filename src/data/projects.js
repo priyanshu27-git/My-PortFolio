@@ -12,7 +12,7 @@ export const projects = [
       "Verified core authorization boundaries with 64 passing proposal-authorization tests.",
     ],
     // Placeholder screenshot path — replace /projects/project1.png with a BhuSetu capture when ready.
-    image: "/projects/project1.png",
+    image: "/projects/project1.webp",
     tags: ["React", "Node.js", "Express.js", "MongoDB", "Leaflet", "GeoJSON"],
     liveUrl: "https://bhusetu-project.vercel.app/",
     githubUrl: null,
@@ -31,7 +31,7 @@ export const projects = [
       "Configured GitHub Actions keep-alive automation with production hosting on Vercel and Render.",
     ],
     // Placeholder screenshot path — verify /projects/project2.png matches the latest HouseHunt build.
-    image: "/projects/project2.png",
+    image: "/projects/project2.webp",
     tags: [
       "React",
       "Node.js",
