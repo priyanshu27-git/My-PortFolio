@@ -88,9 +88,10 @@ export const Hero = () => {
             </div>
 
             {/* CTAs */}
-            <div className="flex flex-wrap gap-4 animate-fade-in animation-delay-300">
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 animate-fade-in animation-delay-300">
               <Button
                 size="lg"
+                className="w-full sm:w-auto"
                 onClick={() => {
                   document.getElementById("contact")?.scrollIntoView({
                     behavior: "smooth",
@@ -100,6 +101,7 @@ export const Hero = () => {
                 Contact Me <ArrowRight className="w-5 h-5" />
               </Button>
               <AnimatedBorderButton
+                className="w-full sm:w-auto"
                 onClick={() => {
                   const link = document.createElement("a");
                   link.href = "/Priyanshu_Sahu_Resume.pdf";

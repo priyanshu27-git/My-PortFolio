@@ -55,8 +55,8 @@ export const Projects = () => {
                 bg-gradient-to-t from-card via-card/50
                  to-transparent opacity-60"
                 />
-                {/* Overlay Links */}
-                <div className="absolute inset-0 flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                {/* Overlay Links (desktop hover) */}
+                <div className="hidden md:flex absolute inset-0 items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                   <a
                     href={project.liveUrl}
                     target="_blank"
@@ -101,7 +101,7 @@ export const Projects = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Visit ${project.title} live deployment`}
-                      className="text-muted-foreground hover:text-primary transition-colors"
+                      className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] -mr-2 -mt-2 rounded-full text-muted-foreground hover:text-primary transition-colors shrink-0"
                     >
                       <ArrowUpRight className="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                     </a>
@@ -129,18 +129,29 @@ export const Projects = () => {
                 </div>
 
                 {/* Card Actions */}
-                <div className="pt-4 mt-auto border-t border-border/60 flex flex-wrap items-center justify-between gap-3">
+                <div className="pt-4 mt-auto border-t border-border/60 flex flex-wrap items-center gap-2.5">
                   <button
                     type="button"
                     onClick={() => setSelectedProject(project)}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/30 text-xs font-semibold text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
+                    className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/30 text-xs sm:text-sm font-semibold text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
                   >
-                    <FileText className="w-3.5 h-3.5" aria-hidden="true" />
+                    <FileText className="w-4 h-4" aria-hidden="true" />
                     Case Study
                   </button>
 
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Open live demo for ${project.title}`}
+                    className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary text-primary-foreground text-xs sm:text-sm font-semibold hover:bg-primary/90 transition-colors"
+                  >
+                    Live Demo
+                    <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                  </a>
+
                   {project.isPrivateRepo || !project.githubUrl ? (
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-secondary/60 border border-border text-xs text-muted-foreground">
+                    <span className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-secondary/60 border border-border text-xs sm:text-sm text-muted-foreground sm:ml-auto">
                       <Lock className="w-3.5 h-3.5" aria-hidden="true" />
                       Private Repo
                     </span>
@@ -150,7 +161,7 @@ export const Projects = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`View ${project.title} on GitHub`}
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-primary transition-colors"
+                      className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full glass text-xs sm:text-sm font-medium text-muted-foreground hover:text-primary hover:border-primary/40 transition-colors sm:ml-auto"
                     >
                       <SiGithub className="w-4 h-4" />
                       Source Code

@@ -26,6 +26,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
   }
 
   button {
@@ -36,6 +37,7 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: "Inter", sans-serif;
+    overflow-x: clip;
   }
 
   .font-serif {

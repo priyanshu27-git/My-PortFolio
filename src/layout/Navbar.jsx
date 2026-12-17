@@ -3,16 +3,23 @@ import { useEffect, useState } from "react";
 
 import { FaLinkedin } from "react-icons/fa";
 
-import {
-  SiGithub,
-  SiGmail,
-} from "@icons-pack/react-simple-icons";
+import { SiGithub, SiGmail } from "@icons-pack/react-simple-icons";
 
 const navLinks = [
   { href: "#about", label: "About" },
   { href: "#projects", label: "Projects" },
   { href: "#skills", label: "Skills" },
   { href: "#achievements", label: "Achievements" },
+];
+
+const socialLinks = [
+  { icon: SiGithub, href: "https://github.com/priyanshu27-git", label: "GitHub" },
+  {
+    icon: FaLinkedin,
+    href: "https://www.linkedin.com/in/priyanshusahu/",
+    label: "LinkedIn",
+  },
+  { icon: SiGmail, href: "mailto:priyanshusahu2694@gmail.com", label: "Email" },
 ];
 
 export const Navbar = () => {
@@ -29,11 +36,31 @@ export const Navbar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+
+    const originalOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setIsMobileMenuOpen(false);
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = originalOverflow;
+    };
+  }, [isMobileMenuOpen]);
+
   return (
     <header
       className={`fixed top-0 left-0 right-0 transition-all duration-500 ${
-        isScrolled ? "glass-strong py-3" : "bg-transparent py-5"
-      }  z-50`}
+        isScrolled || isMobileMenuOpen ? "glass-strong py-3" : "bg-transparent py-5"
+      } z-50`}
     >
       <nav className="container mx-auto px-4 sm:px-6 flex items-center justify-between gap-2">
         <a
@@ -58,27 +85,24 @@ export const Navbar = () => {
           </div>
         </div>
 
-       {/* Social Links */}
-            <div className="flex items-center gap-2 sm:gap-4 lg:gap-6 animate-fade-in animation-delay-400 ">
-              {[
-                { icon: SiGithub, href: "https://github.com/priyanshu27-git", label: "GitHub" },
-                { icon: FaLinkedin, href: "https://www.linkedin.com/in/priyanshusahu/", label: "LinkedIn" },
-                { icon: SiGmail, href: "mailto:priyanshusahu2694@gmail.com", label: "Email" },
-              ].map((social, idx) => (
-                <a
-                  key={idx}
-                  href={social.href}
-                  aria-label={social.label}
-                  className="p-2 rounded-full  glass hover:bg-primary/10 hover:text-primary transition-all duration-300"
-                >
-                  {<social.icon className="w-5 h-5 sm:w-6 sm:h-6" />}
-                </a>
-              ))}
-            </div>
+        {/* Social Links (sm+ in top bar) */}
+        <div className="hidden sm:flex items-center gap-3 lg:gap-6 animate-fade-in animation-delay-400">
+          {socialLinks.map((social) => (
+            <a
+              key={social.label}
+              href={social.href}
+              aria-label={social.label}
+              className="p-2 rounded-full glass hover:bg-primary/10 hover:text-primary transition-all duration-300"
+            >
+              <social.icon className="w-5 h-5 sm:w-6 sm:h-6" />
+            </a>
+          ))}
+        </div>
 
         {/* Mobile Menu Button */}
         <button
-          className="md:hidden p-2 text-foreground cursor-pointer"
+          type="button"
+          className="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full text-foreground hover:bg-surface/60 transition-colors cursor-pointer"
           aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
           aria-expanded={isMobileMenuOpen}
           onClick={() => setIsMobileMenuOpen((prev) => !prev)}
@@ -89,20 +113,33 @@ export const Navbar = () => {
 
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <div className="glass-strong animate-fade-in">
-          <div className="container mx-auto px-6 py-6 flex flex-col gap-4">
-            {navLinks.map((link, index) => (
+        <div className="md:hidden glass-strong border-t border-border/50">
+          <div className="container mx-auto px-4 sm:px-6 py-6 flex flex-col gap-2">
+            {navLinks.map((link) => (
               <a
                 href={link.href}
-                key={index}
+                key={link.href}
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="text-lg text-muted-foreground hover:text-foreground py-2"
+                className="min-h-[44px] flex items-center text-lg text-muted-foreground hover:text-foreground py-2"
               >
                 {link.label}
               </a>
             ))}
 
-            
+            {/* Social Links inside Mobile Drawer (< sm) */}
+            <div className="sm:hidden flex items-center gap-3 pt-4 mt-2 border-t border-border/50">
+              {socialLinks.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  aria-label={social.label}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full glass hover:bg-primary/10 hover:text-primary transition-all duration-300"
+                >
+                  <social.icon className="w-5 h-5" />
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       )}
